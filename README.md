@@ -1,94 +1,302 @@
 # Marché Aghapy Store Management System
 
-**Course:** BTM 495: Systems Analysis and Design  
+**Course:** BTM 495 – Information Systems Design and Implementation  
 **University:** Concordia University, John Molson School of Business  
 **Semester:** Fall 2026  
 **Team:** Group 1  
-**Project:** Final Working Prototype
+**Project:** Final Academic Working Prototype
 
 ## Project Overview
 
-The Marché Aghapy Store Management System was developed as part of our BTM 495 course, building on the business analysis conducted in BTM 481.
+The Marché Aghapy Store Management System was developed as part of BTM 495, building on the business analysis conducted in BTM 481.
 
-Marché Aghapy is a small grocery store in Montréal that specializes in Egyptian and Middle Eastern products. Many of its daily operations rely on manual processes, creating challenges in managing inventory, organizing information and making business decisions.
+Marché Aghapy is a small grocery store in Montréal specializing in Egyptian and Middle Eastern products. Its reliance on manual processes creates challenges in inventory tracking, product expiration, replenishment, and record-keeping.
 
-Our proposed system aims to address these challenges by centralizing business activities, reducing manual work, improving information accuracy and supporting the daily responsibilities of store owners and employees.
+The proposed system aims to centralize store operations, reduce manual work, improve information accuracy, and support the daily responsibilities and decision-making of store owners and employees.
 
 ## System Features
 
-| Feature | Description |
-|---|---|
-| **1. Product and Inventory Management** | Manage products, update inventory quantities, monitor expiration dates and generate restock alerts. |
-| **2. Dashboard and Reports** | Monitor business activities and generate, filter and export inventory, sales, and expiry and restock reports. |
-| **3. Supplier and Customer Profile Management** | Manage supplier and customer information, monitor supplier performance and identify delivery discrepancies. |
-| **4. Accounting Management** | Record revenues and expenses, track financial transactions and review financial summaries. |
-| **5. Employee Management and Scheduling** | Create employee schedules, assign shifts, update working hours and publish schedules. |
-| **6. Customer Support** | Retrieve purchase histories, manage complaints, process eligible returns and escalate issues to the store owner. |
+| Feature | Functionality |
+| --- | --- |
+| **1. Product and Inventory Management** | Create products, update stock quantities, monitor expiry dates, and generate restock alerts. |
+| **2. Dashboard and Reports** | Review key performance indicators and sales trends. Generate, filter, and export inventory, sales, expiry, and restock reports in PDF or CSV format. |
+| **3. Supplier and Customer Profile Management** | Maintain supplier and customer profiles, record deliveries, monitor supplier performance, and notify owners of delivery discrepancies. |
+| **4. Accounting Management** | Record revenue and expenses, review financial transactions and summaries, and calculate balances. |
+| **5. Employee Management and Scheduling** | Create employee schedules, assign and edit shifts, validate working hours, and publish schedules. |
+| **6. Customer Support** | Retrieve purchase histories, process eligible returns, record complaints, and escalate issues to the store owner. |
 
-The system also supports English and French interface options, Canadian dollar formatting and simulated store owner and employee roles.
+The prototype also supports:
+
+- English and French interfaces
+- Canadian dollar (CAD) formatting
+- Responsive desktop and mobile interfaces
+- Simulated Store Owner and Employee roles
+- Centralized database management
+- Input validation and error handling
+- Integration between the six features
 
 ## Development Approach
 
-The system was developed using an iterative and incremental approach based on the systems analysis and design concepts covered throughout BTM 495.
+The team followed an iterative and incremental development approach using object-oriented systems analysis and design, UML modeling, and Human-Computer Interaction (HCI) principles.
 
-- **Prototype 1:** Database setup, system classes, attributes and relationships.
-- **Prototype 2:** Implementation of methods, business rules, validation and integration between features.
-- **Final Prototype:** Integration of all six features into an interactive browser-based application based on the system models and Milestone 6 wireframes.
+### Prototype 1
 
-GitHub was used throughout the project to manage team contributions, review changes and integrate the six features into one system.
+- Database setup
+- System classes and attributes
+- Class relationships
+- Initial database verification
+
+### Prototype 2
+
+- Implementation of methods and business logic
+- Input validation
+- Business rules
+- Integration between features
+- Database migrations and verification
+
+### Final Prototype
+
+- Integration of all six features
+- Interactive browser-based application
+- Implementation of Milestone 6 Figma wireframes
+- Bilingual interface
+- Responsive design
+- Automated API and browser testing
+- Demonstration data and documentation
+
+GitHub was used throughout the project to manage team contributions, review changes, and integrate the six features into a centralized system.
 
 ## Technologies Used
 
 | Technology | Purpose |
-|---|---|
-| JavaScript | System functionality and business logic |
-| Node.js and Express.js | Application environment |
-| SQLite and Sequelize | Database management |
-| HTML and CSS | User interface |
-| Figma | Wireframe and interface design |
-| Git and GitHub | Version control and collaboration |
-| Playwright | Browser testing |
+| --- | --- |
+| HTML5 | User interface structure |
+| CSS3 | Interface styling and responsive design |
+| JavaScript | Frontend functionality and business logic |
+| Node.js | Application runtime environment |
+| Express.js | Web server and API |
+| SQLite | Prototype relational database |
+| Sequelize | Object-relational mapping (ORM) |
+| Playwright | Automated browser testing |
+| Figma | Wireframes and interface design |
+| Lucidchart | UML modeling |
+| Visual Studio Code | Development environment |
+| Git and GitHub | Version control and team collaboration |
 
-## Running the Prototype
+## System Architecture
 
-Install Node.js and npm. This submission was tested with Node.js 24.22.0 and npm 11.19.1; Playwright browser tests also require Chromium (`npx playwright install chromium`).
+The prototype follows a layered client-server architecture consisting of a presentation layer, application logic, and data management layer.
 
-1. Clone or download the GitHub repository.
-2. Open a terminal in the project folder.
-3. Install the required packages:
+```text
+User / Web Browser
+        |
+Presentation Layer
+HTML, CSS, JavaScript
+        |
+Application Layer
+Node.js, Express.js
+        |
+Controllers and Business Models
+        |
+Data Management Layer
+Sequelize ORM
+        |
+SQLite Database
+```
 
-   `npm ci`
+All six features interact with a centralized database through Sequelize, supporting consistent information management across the application.
 
-4. Prepare the demonstration database:
+The academic prototype runs locally using SQLite. For future commercial implementation, the final project report recommends a managed cloud architecture using Google Cloud Run and Cloud SQL for PostgreSQL.
 
-   `npm run demo:reset`
+## Installation and Operation
 
-5. Start the application:
+### Prerequisites
 
-   `npm run demo`
+- Node.js
+- npm
+- A modern web browser
 
-6. Open http://localhost:3001 in your browser.
+The prototype was tested on Windows using Node.js 24.22.0 and npm 11.19.1.
 
-All six features can be accessed through the main navigation menu. The demonstration database contains sample data to illustrate the functionality of the proposed system.
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/georgefarid9-rgb/marche-aghapy-prototype.git
+cd marche-aghapy-prototype
+```
+
+### Step 2: Install Dependencies
+
+```bash
+npm ci
+```
+
+### Step 3: Initialize the Demonstration Database
+
+```bash
+npm run demo:reset
+```
+
+This creates a demonstration database containing sample products, suppliers, customers, employees, transactions, schedules, and customer support records.
+
+### Step 4: Start the Application
+
+```bash
+npm run demo
+```
+
+### Step 5: Open the Prototype
+
+Open the following address in your web browser:
+
+http://localhost:3001
+
+All six features are accessible through the main navigation menu.
+
+Use the role selector to switch between the simulated Store Owner and Employee roles. Use the EN/FR controls to change the interface language.
 
 To stop the application, press `Ctrl + C` in the terminal.
 
-The integrated browser interface calls Express JSON routes, which use the existing controllers and domain models backed by SQLite through Sequelize. The standalone inventory interface remains available with `npm start`. See [the demo script](DEMO_SCRIPT.md) for the six workflows.
+### Resetting the Demonstration
 
-## Screenshots
+To restore the original demonstration data, stop the server and run:
 
-Sample-data views: [Dashboard](docs/screenshots/dashboard.png), [Inventory](docs/screenshots/inventory.png), [Profiles](docs/screenshots/profiles.png), [Accounting](docs/screenshots/accounting.png), [Scheduling](docs/screenshots/schedule.png), [Support](docs/screenshots/support.png), and [mobile inventory](docs/screenshots/inventory-mobile.png).
+```bash
+npm run demo:reset
+npm run demo
+```
 
-## Testing and Prototype Limitations
+The reset command replaces the demonstration database.
 
-The prototype was tested to verify system functionality, database relationships, business rules, input validation and integration between the six features.
+## Prototype Screenshots
 
-Run `npm test` for the isolated verification suite. Individual commands and known coverage limits are in [test results](docs/TEST_RESULTS.md); the current release status is in [the submission audit](docs/FINAL_SUBMISSION.md).
+The following screenshots were captured using a temporary sample database.
 
-This project is an academic working prototype intended to demonstrate how the proposed system could improve the daily operations of Marché Aghapy.
+### Feature 1 – Product and Inventory Management
 
-The prototype uses sample data and simulated user roles and is intended for local demonstration only. Secure authentication, cloud deployment, point-of-sale integration and additional security measures would require further development before commercial implementation.
+![Product and Inventory Management](docs/screenshots/inventory.png)
 
-The dependency audit reports two moderate entries through Sequelize's UUID dependency. The affected UUID v3/v5/v6 buffer path was not found in project source; dependency reachability has not been established. See [the submission audit](docs/FINAL_SUBMISSION.md) for the open finding and release status.
+### Feature 2 – Dashboard and Reports
 
-Academic submission remains pending manual demonstration and resolution of the export dialog keyboard issue. Production use is not ready: the role selector is simulated and the application is intended for localhost demonstrations only.
+![Dashboard and Reports](docs/screenshots/dashboard.png)
+
+### Feature 3 – Supplier and Customer Profile Management
+
+![Supplier and Customer Profiles](docs/screenshots/profiles.png)
+
+### Feature 4 – Accounting Management
+
+![Accounting Management](docs/screenshots/accounting.png)
+
+### Feature 5 – Employee Management and Scheduling
+
+![Employee Management and Scheduling](docs/screenshots/schedule.png)
+
+### Feature 6 – Customer Support
+
+![Customer Support](docs/screenshots/support.png)
+
+### Mobile Interface
+
+<img src="docs/screenshots/inventory-mobile.png" alt="Mobile Inventory Interface" width="390">
+
+## Testing and Verification
+
+The prototype was tested to evaluate system functionality, database integrity, business rules, input validation, integration between features, and browser interactions.
+
+### Running the Automated Test Suite
+
+```bash
+npm ci
+npx playwright install chromium
+npm test
+```
+
+### Testing Results
+
+The following results were recorded on November 30, 2026.
+
+| Verification | Result |
+| --- | --- |
+| Automated verification suite | 10 scripts passed, 0 failed |
+| Integrated API checks | 50 passed |
+| Integrated browser checks | 31 passed |
+| Responsive route checks | 120 passed |
+| Clean-copy installation | Passed |
+| Database initialization | Passed |
+| Local application startup | Passed |
+| Selected database migration checks | Passed |
+| Database transaction rollback | Passed |
+| PDF and CSV exports | Passed |
+| Concurrent browser interactions | Passed in tested scenarios |
+
+The API, browser, and responsive checks are included within the automated verification suite.
+
+Responsive route testing was conducted at the following viewport widths:
+
+- 360 px
+- 390 px
+- 768 px
+- 1024 px
+- 1440 px
+
+Testing also covered both interface languages and simulated user roles.
+
+All automated tests use disposable test databases and export directories to avoid modifying the main demonstration database.
+
+Additional testing details are available in [TEST_RESULTS.md](docs/TEST_RESULTS.md).
+
+## Project Demonstration
+
+A demonstration script was prepared to guide users through the main workflows of all six features, including successful operations, input validation, alternative flows, and interactions between features.
+
+The complete script is available here:
+
+[Live Demonstration Script](DEMO_SCRIPT.md)
+
+## Current Status and Limitations
+
+All six system features have been implemented, and their tested core workflows passed the recorded automated checks.
+
+Final academic release verification remains open pending correction of the CSV export dialog keyboard-focus issue and completion of the remaining manual demonstration checks. Additional verification of the mobile language selector and French interactions is also required.
+
+The prototype was developed for academic purposes and is intended for local demonstration using sample data.
+
+The following areas require further development before commercial implementation:
+
+- Secure user authentication and authorization
+- Production database deployment
+- Google Cloud infrastructure configuration
+- Live point-of-sale (POS) integration
+- Comprehensive security and privacy controls
+- Production performance and scalability testing
+- Commercial user acceptance testing
+- Additional accessibility verification
+
+The dependency audit identified two moderate findings related to Sequelize's UUID dependency. The affected UUID buffer path was not found in the project source, although dependency reachability has not been established. A forced dependency downgrade was avoided because it would introduce breaking changes.
+
+Security advisory:
+https://github.com/advisories/GHSA-w5hq-g745-h8pq
+
+The simulated role selector is not a secure authentication mechanism. The current prototype should not be publicly deployed or used with real store data.
+
+## Project Documentation
+
+- [Live Demonstration Script](DEMO_SCRIPT.md)
+- [Automated Testing Results](docs/TEST_RESULTS.md)
+- [Final Submission Audit](docs/FINAL_SUBMISSION.md)
+- [Prototype Screenshots](docs/screenshots)
+
+## Conclusion
+
+The Marché Aghapy Store Management System demonstrates how object-oriented systems analysis and design can be applied to address real business problems.
+
+Through the integration of six functional features, a centralized database, and a user-friendly interface, the prototype provides a foundation for improving operational efficiency, reducing manual processes, and supporting business decision-making.
+
+The project demonstrates the transition from business requirements and UML modeling to system design, construction, and software testing.
+
+---
+
+Developed by Team 1 as part of BTM 495 – Information Systems Design and Implementation, Fall 2026.
+
+John Molson School of Business | Concordia University
