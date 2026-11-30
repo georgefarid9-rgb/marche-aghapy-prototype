@@ -137,11 +137,11 @@ function basketsForDay(totalCents, random) {
   for (let attempt = 0; attempt < 50; attempt += 1) {
     const baskets = [];
     let remaining = totalCents;
-    while (remaining > 16000) {
+    while (remaining > 16000 && baskets.length < 39) {
       const lines = 2 + Math.floor(random() * 6);
       const items = [];
       for (const productId of [...PRODUCT_IDS].sort(() => random() - 0.5).slice(0, lines)) {
-        items.push({ productId, quantity: 1 + Math.floor(random() * 3) });
+        items.push({ productId, quantity: 1 + Math.floor(random() * 5) });
       }
       const cents = basketCents(items);
       if (cents <= remaining - 4000) {

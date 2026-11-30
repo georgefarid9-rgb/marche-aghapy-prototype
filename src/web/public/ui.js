@@ -254,12 +254,21 @@ export async function busy(button, action) {
 // A modal dialog. Returns { root, close }. Escape and the backdrop close it.
 export function openModal(innerHtml) {
   const root = $("#modal-root");
-  root.innerHTML = `<div class="backdrop"><div class="modal" role="dialog" aria-modal="true">${innerHtml}</div></div>`;
+  const previousFocus = document.activeElement;
+  root.innerHTML = `<div class="backdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">${innerHtml}</div></div>`;
   const close = () => {
     root.innerHTML = "";
     document.removeEventListener("keydown", onKey);
+    previousFocus?.focus();
   };
-  const onKey = (event) => event.key === "Escape" && close();
+  const onKey = (event) => {
+    if (event.key === "Escape") { close(); return; }
+    if (event.key !== "Tab") return;
+    const controls = [...root.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')];
+    if (!controls.length) { event.preventDefault(); return; }
+    if (event.shiftKey && document.activeElement === controls[0]) { event.preventDefault(); controls[controls.length - 1].focus(); }
+    else if (!event.shiftKey && document.activeElement === controls[controls.length - 1]) { event.preventDefault(); controls[0].focus(); }
+  };
   document.addEventListener("keydown", onKey);
   $(".backdrop", root).addEventListener("click", (event) => event.target.classList.contains("backdrop") && close());
   $("input, button", root)?.focus();

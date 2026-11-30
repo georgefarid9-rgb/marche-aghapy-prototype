@@ -39,7 +39,7 @@ let browser;
 
 // A new browser window (its own tab storage), signed in as `as`, in English.
 async function newWindow(base, as = "OWN-001") {
-  const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, acceptDownloads: true });
+  const context = await browser.newContext({ viewport: { width: Number(process.env.BROWSER_WIDTH) || 1366, height: 900 }, acceptDownloads: true });
   await context.addInitScript((who) => {
     sessionStorage.setItem("signedInAs", sessionStorage.getItem("signedInAs") || who);
     localStorage.setItem("lang", localStorage.getItem("lang") || "en");
@@ -50,6 +50,8 @@ async function newWindow(base, as = "OWN-001") {
   page.errors = [];
   page.on("pageerror", (error) => page.errors.push(error.message));
   await page.goto(base);
+  await page.locator("#signed-in-as").locator(`option[value="${as}"]`).waitFor({ state: "attached" });
+  await page.getByRole("heading", { name: "Dashboard", exact: true }).waitFor();
   return page;
 }
 
@@ -126,6 +128,21 @@ async function run() {
   assert.ok(rows.every((line) => line.includes(",Dairy,")));
   assert.ok(csv.includes("Inventory Report"));
   pass("the exported CSV is the Inventory Report with the Dairy filter (7 rows)");
+  const exportButton = page.getByRole("button", { name: "Export", exact: true });
+  await exportButton.click();
+  const dialog = page.getByRole("dialog", { name: "Export Inventory Report" });
+  await dialog.waitFor();
+  await page.keyboard.press("Shift+Tab");
+  assert.equal(await dialog.getByRole("button", { name: "Export", exact: true }).evaluate(el => el === document.activeElement), true);
+  await page.keyboard.press("Tab");
+  assert.equal(await dialog.getByLabel("PDF").evaluate(el => el === document.activeElement), true);
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "detached" });
+  assert.equal(await exportButton.evaluate(el => el === document.activeElement), true);
+  await exportButton.click();
+  const [pdfDownload] = await Promise.all([page.waitForEvent("download"), dialog.getByRole("button", { name: "Export", exact: true }).click()]);
+  assert.ok(fs.readFileSync(await pdfDownload.path()).subarray(0, 5).equals(Buffer.from("%PDF-")));
+  pass("export dialog supports keyboard focus, Escape and PDF download");
   assert.deepEqual(page.errors, []);
   await page.context().close();
 
@@ -152,9 +169,10 @@ async function run() {
   await page.getByLabel("Quantity received").fill("41");
   await page.getByRole("button", { name: "Save delivery" }).click();
   await page.locator("#toast").filter({ hasText: /owner was notified: Discrepancy/ }).waitFor();
+  await page.locator("#delivery-form").waitFor({ state: "detached" });
   pass("a delivery discrepancy is recorded and the notification is shown");
   await go(page, "#/profiles/notifications");
-  await page.locator("#main").getByText(/Nile Valley Imports/).first().waitFor();
+  await page.locator("#main").getByText(/supplier SUP-004: received 41 of 50/).waitFor();
   assert.deepEqual(page.errors, []);
   pass("the owner notification appears in Owner notifications");
   await page.context().close();

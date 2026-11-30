@@ -96,6 +96,14 @@ async function main() {
     assert.equal(download.status, 200);
     assert.match(download.headers.get("content-disposition"), /inventory-report-dairy\.csv/);
     pass("filtered report exported as CSV (Dairy only) and downloaded with the chosen file name (2.7)");
+    const pdfExport = await call("POST", `/dashboard/reports/${tabA}/export`, { format: "PDF" });
+    assert.equal(pdfExport.data.ok, true);
+    const pdfDownload = await fetch(`${base}/dashboard/exports/${pdfExport.data.fileName}?name=inventory-report-dairy`);
+    assert.equal(pdfDownload.status, 200);
+    assert.match(pdfDownload.headers.get("content-disposition"), /inventory-report-dairy\.pdf/);
+    const pdf = Buffer.from(await pdfDownload.arrayBuffer()).toString("latin1");
+    assert.ok(pdf.startsWith("%PDF-") && pdf.trimEnd().endsWith("%%EOF"));
+    pass("filtered report PDF is generated and downloaded");
     r = await call("POST", `/dashboard/reports/${tabA}/close`);
     assert.equal(r.data.ok, true);
     r = await call("POST", `/dashboard/reports/${tabA}/export`, { format: "PDF" });

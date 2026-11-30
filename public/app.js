@@ -655,7 +655,7 @@ function details(saved = false) {
                 id="edit"
                 class="primary"
               >
-                Edit
+                Edit Inventory
               </button>
             `
         }

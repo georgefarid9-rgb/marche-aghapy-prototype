@@ -4,6 +4,7 @@
   "description": "BTM 495 Marché Aghapy Store Management System - Prototype",
   "main": "src/database.js",
   "scripts": {
+    "test": "node scripts/runVerificationSuite.js",
     "db:test": "node scripts/testDatabase.js",
     "db:setup": "node scripts/setupDatabase.js",
     "db:seed": "node scripts/seedDatabase.js",
