@@ -151,6 +151,9 @@ vite.config.ts.timestamp-*
 # SQLite database files
 database/*.sqlite
 database/*.sqlite-journal
+database/*.sqlite-wal
+database/*.sqlite-shm
+database/*.sqlite.*
 
 # Report files exported by Feature 2 (ReportExport.createExportFile)
 exports/

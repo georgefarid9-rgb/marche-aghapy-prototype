@@ -266,7 +266,7 @@ tbody tr.selected, tbody tr.highlight { background: var(--blue-50); }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
 @media (max-width: 1100px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .split, .split-r, .grid-2 { grid-template-columns: 1fr; }
+  .split, .split-r, .grid-2 { grid-template-columns: minmax(0, 1fr) !important; }
   .top-search { display: none; }
 }
 @media (max-width: 760px) {
@@ -276,6 +276,9 @@ tbody tr.selected, tbody tr.highlight { background: var(--blue-50); }
   .team, .user-text small, .brand-sub, .avatar { display: none; }
   .user-text select { max-width: 120px; }
   .form-grid { grid-template-columns: 1fr; }
+  #inbox-totals { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .tabs { overflow-x: auto; }
+  .tabs button { flex: none; }
 }
 
 /* Key figures inside a side panel (supplier performance report). */

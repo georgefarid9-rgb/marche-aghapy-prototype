@@ -11,7 +11,7 @@ Start **Signed in as: Bassem — Store Owner** (top bar) and **EN**. All amounts
 2. Type `feta` in the search box, then click **Feta Cheese 400g** *(IP2, IP3)*. The product details open *(1.2, IP4)*.
 3. Click **Edit Inventory** *(1.3)*.
 4. Enter quantity `-3` and an expiry date in the past, then click **Save Changes**. "Changes not saved" appears, and both fields are highlighted *(1.4, IP6)*.
-5. Enter quantity `4` and the expiry `12/28/2026`, then save *(IP5, IP7)*. "Changes saved" and "Restock alert created" appear *(1.5, IP8, IP9)*.
+5. Enter quantity `4` and an expiry date at least one month in the future, then save *(IP5, IP7)*. "Changes saved" and "Restock alert created" appear *(1.5, IP8, IP9)*.
 6. Click **View Restock Alert** to show the restock list, then go back and click **Done Reviewing**.
 
 ## 2. Generate and Review an Inventory Report — scenario 2 (wireframes 2.1 to 2.7)

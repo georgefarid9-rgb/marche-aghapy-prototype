@@ -334,7 +334,7 @@ function openExport() {
   const scope = current.chip ? current.chip.replace(/^Filtered: /, "") : `${(report.rows || []).length} rows`;
   setStatus("Choose a format, then Export", "", "2.7");
   const { root, close } = openModal(`
-    <div class="modal-head"><h2>Export ${esc(titleOf(report.reportType))}</h2><p>${esc(scope)} · as of ${fmtDate(todayText())}</p></div>
+    <div class="modal-head"><h2 id="modal-title">Export ${esc(titleOf(report.reportType))}</h2><p>${esc(scope)} · as of ${fmtDate(todayText())}</p></div>
     <form id="export-form">
       <span class="field"><span>Format *</span></span>
       <div class="choices cards">

@@ -51,7 +51,7 @@ GitHub was used throughout the project to manage team contributions, review chan
 
 ## Running the Prototype
 
-Make sure Node.js and npm are installed on your computer.
+Install Node.js and npm. This submission was tested with Node.js 24.22.0 and npm 11.19.1; Playwright browser tests also require Chromium (`npx playwright install chromium`).
 
 1. Clone or download the GitHub repository.
 2. Open a terminal in the project folder.
@@ -73,12 +73,22 @@ All six features can be accessed through the main navigation menu. The demonstra
 
 To stop the application, press `Ctrl + C` in the terminal.
 
+The integrated browser interface calls Express JSON routes, which use the existing controllers and domain models backed by SQLite through Sequelize. The standalone inventory interface remains available with `npm start`. See [the demo script](DEMO_SCRIPT.md) for the six workflows.
+
+## Screenshots
+
+Sample-data views: [Dashboard](docs/screenshots/dashboard.png), [Inventory](docs/screenshots/inventory.png), [Profiles](docs/screenshots/profiles.png), [Accounting](docs/screenshots/accounting.png), [Scheduling](docs/screenshots/schedule.png), [Support](docs/screenshots/support.png), and [mobile inventory](docs/screenshots/inventory-mobile.png).
+
 ## Testing and Prototype Limitations
 
 The prototype was tested to verify system functionality, database relationships, business rules, input validation and integration between the six features.
 
-The final integrated application successfully passed 49 automated API checks and 30 browser verification checks on November 28, 2026. A separate standalone inventory browser test identified a button label mismatch.
+Run `npm test` for the isolated verification suite. Individual commands and known coverage limits are in [test results](docs/TEST_RESULTS.md); the current release status is in [the submission audit](docs/FINAL_SUBMISSION.md).
 
 This project is an academic working prototype intended to demonstrate how the proposed system could improve the daily operations of Marché Aghapy.
 
 The prototype uses sample data and simulated user roles and is intended for local demonstration only. Secure authentication, cloud deployment, point-of-sale integration and additional security measures would require further development before commercial implementation.
+
+The dependency audit reports two moderate entries through Sequelize's UUID dependency. The affected UUID v3/v5/v6 buffer path was not found in project source; dependency reachability has not been established. See [the submission audit](docs/FINAL_SUBMISSION.md) for the open finding and release status.
+
+Academic submission remains pending manual demonstration and resolution of the export dialog keyboard issue. Production use is not ready: the role selector is simulated and the application is intended for localhost demonstrations only.
